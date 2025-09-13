@@ -1,0 +1,78 @@
+.menuCardsList {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 2rem;
+    padding: 10px 80px;
+    margin-bottom: 30px;
+    li {
+        flex: 1;
+        box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: white;
+
+        .imgContainer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            border-radius: 50%;
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 50%;
+                animation: rotate 13s linear infinite;
+                &:hover {
+                    animation-play-state: paused;
+                }
+            }
+        }
+
+        .titlePriceContainer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+            .title {
+                font-size: 22px;
+            }
+            .price {
+                color: var(--dark-gray);
+                font-size: 14px;
+            }
+        }
+        .description {
+            text-align: center;
+        }
+        .btnContainer {
+            display: flex;
+            justify-content: center;
+        }
+        &:hover {
+            background-color: var(--hover-gray);
+        }
+    }
+}
+/* animation */
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+/* media query */
+@media (max-width: 800px) {
+    .menuCardsList {
+        flex-direction: column;
+        padding: 10px 20px;
+        li {
+            width: 100%;
+        }
+    }
+}

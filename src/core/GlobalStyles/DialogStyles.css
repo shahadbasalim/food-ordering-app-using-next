@@ -1,0 +1,15 @@
+.dialog-content {
+    background-color: white;
+    border: none;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    border-radius: 10px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.dialog-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  
+}

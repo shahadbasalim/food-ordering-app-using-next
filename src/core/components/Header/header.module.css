@@ -1,0 +1,92 @@
+.header {
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .logo {
+            font-size: 25px;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        .navList {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            .navItem {
+                color: var(--primary);
+                font-weight: bold;
+                padding: 0.5rem 1rem;
+                transition: letter-spacing 0.3s ease-in-out;
+                color: var(--gray);
+                &:hover {
+                    border-bottom: 1.5px solid var(--primary);
+                    letter-spacing: 1px;
+                }
+            }
+            .active {
+                color: var(--primary);
+                border-bottom: 1.5px solid var(--primary);
+            }
+        }
+        .closeIcon {
+            display: none;
+        }
+        .navRightSection {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .burgerIcon {
+            display: none;
+        }
+    }
+}
+@media (max-width: 768px) {
+    .header {
+        padding: 1rem;
+        .nav {
+            .navList {
+                position: fixed;
+                top: 0;
+                left: -250px;
+                width: 250px;
+                height: 100vh;
+                background-color: white;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+                flex-direction: column;
+                justify-content: start;
+                align-items: end;
+                transition: all 0.3s ease-in-out;
+                padding: 1rem;
+                .navItem {
+                    &:hover {
+                        border-bottom: none;
+                    }
+                }
+                .active {
+                    border-bottom: none;
+                }
+            }
+            .showNavBar {
+                left: 0;
+            }
+            .closeIcon {
+                display: block;
+                margin-right: auto;
+                cursor: pointer;
+                color: var(--gray);
+            }
+            .burgerIcon {
+                display: block;
+                cursor: pointer;
+            }
+        }
+    }
+}

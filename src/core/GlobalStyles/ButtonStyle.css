@@ -1,0 +1,129 @@
+/* زر لونه برتقالي */
+.mainBtn {
+    background-color: var(--primary);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 0.4rem 1.5rem;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    border: 1.5px solid var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    height: 40px;
+    width: fit-content;
+    &:hover {
+        background-color: var(--dark-primary);
+        border-color: var(--dark-primary);
+    }
+    &.active {
+        border-color: var(--dark-primary);
+        outline: 1.5px solid blue;
+    }
+}
+
+/* زر فيه نص مع ايقونه */
+.textIconBtn {
+    position: relative;
+    width: 150px;
+    height: 40px;
+    padding: 0.4rem 0;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--primary);
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 20px;
+    background-color: var(--primary);
+    &,
+    & .btnText,
+    & .btnIcon {
+        transition: all 0.3s;
+    }
+    .btnText {
+        transform: translateX(30px);
+        color: var(--white);
+    }
+    .btnIcon {
+        position: absolute;
+        transform: translateX(109px);
+        height: 100%;
+        width: 39px;
+        background-color: var(--dark-primary);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        cursor: pointer;
+    }
+    &:hover {
+        background: var(--dark-primary);
+    }
+    &:hover .btnIcon {
+        width: 148px;
+        transform: translateX(0);
+    }
+    &:hover .btnText {
+        color: transparent;
+    }
+    .orderBtn:active .btnIcon {
+        background-color: var(--dark-primary);
+    }
+    &:active {
+        border: 1px solid var(--dark-primary);
+    }
+}
+
+.regularBtn {
+    background: none;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    height: 40px;
+    width: fit-content;
+    &:hover {
+        color: var(--white);
+        color: var(--primary);
+        letter-spacing: 1px;
+    }
+    .icon {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* زر لونه رمادي */
+.grayBtn {
+    background-color: var(--light-gray);
+    border-radius: 20px;
+    padding: 0.4rem 1.5rem;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    border: 1.5px solid var(--light-gray);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    height: 40px;
+    width: fit-content;
+    &:hover {
+        background-color: var(--dark-gray);
+        color: var(--white);
+        border-color: var(--dark-gray);
+    }
+   
+}
