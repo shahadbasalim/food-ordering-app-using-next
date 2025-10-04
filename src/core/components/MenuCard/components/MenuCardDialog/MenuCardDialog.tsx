@@ -10,51 +10,19 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog";
 import "../../../../../core/GlobalStyles/DialogStyles.css";
-import { BestSellersInterface } from "@/app/_components/BestSellers/interface/BestSellersInterface";
 import Image from "next/image";
-import { formatCurrency } from "@/core/utils/formatters";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
+import { formatCurrency } from "@/lib/utils";
+import { ProductWithRelations } from "../../types/productType";
 
 interface MenuCardDialogProps {
-    item: BestSellersInterface;
+    item: ProductWithRelations;
 }
 
-export default function MenuCardDialog({ item }: MenuCardDialogProps) {
-    const sizes = [
-        {
-            id: crypto.randomUUID(),
-            name: "Small",
-            price: 0,
-        },
-        {
-            id: crypto.randomUUID(),
-            name: "Medium",
-            price: 4,
-        },
-        {
-            id: crypto.randomUUID(),
-            name: "Large",
-            price: 8,
-        },
-    ];
-    const extras = [
-        {
-            id: crypto.randomUUID(),
-            name: "Cheese",
-            price: 1.5,
-        },
-        {
-            id: crypto.randomUUID(),
-            name: "Onion",
-            price: 1.5,
-        },
-        {
-            id: crypto.randomUUID(),
-            name: "Tomato",
-            price: 2,
-        },
-    ];
+export default async function MenuCardDialog({ item }: MenuCardDialogProps) {
+
+    console.log("item",item);
     return (
         <Dialog>
             <form>
@@ -83,7 +51,7 @@ export default function MenuCardDialog({ item }: MenuCardDialogProps) {
                         <div className={styles.sizeContainer}>
                             <h5 className={styles.bodyTitle}>Pick your size</h5>
                             <RadioGroup defaultValue="medium">
-                                {sizes.map((size) => (
+                                {item.sizes.map((size) => (
                                     <div
                                         key={size.id}
                                         className={styles.radioContainer}
@@ -95,7 +63,7 @@ export default function MenuCardDialog({ item }: MenuCardDialogProps) {
                                         <label htmlFor={size.name}>
                                             {size.name}{" "}
                                             {formatCurrency(
-                                                item.bestPrice + size.price
+                                                item.basePrice + size.price
                                             )}
                                         </label>
                                     </div>
@@ -105,7 +73,7 @@ export default function MenuCardDialog({ item }: MenuCardDialogProps) {
                         <div className={styles.extraContainer}>
                             <h5 className={styles.bodyTitle}>Any extra?</h5>
                             <ul className={styles.extraList}>
-                                {extras.map((extra) => (
+                                {item.extras.map((extra) => (
                                     <li key={extra.id} className={styles.extra}>
                                         <Checkbox
                                             id={extra.name}
@@ -125,7 +93,7 @@ export default function MenuCardDialog({ item }: MenuCardDialogProps) {
                             <button className="grayBtn">Cancel</button>
                         </DialogClose>
                         <button type="submit" className="mainBtn">
-                            Add to cart {formatCurrency(item.bestPrice)}
+                            Add to cart {formatCurrency(item.basePrice)}
                         </button>
                     </DialogFooter>
                 </DialogContent>

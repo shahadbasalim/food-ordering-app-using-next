@@ -3,6 +3,7 @@ import Image from "next/image";
 import PizzaImage from "../../../assets/images/pizza.png";
 import Link from "next/link";
 import { CircleArrowRight } from "lucide-react";
+import { Routes } from "@/core/constants/enums";
 export default function Hero() {
     return (
         <section className={styles.hero}>
@@ -14,15 +15,15 @@ export default function Hero() {
                     perfect slice is just a tap away!
                 </p>
                 <div className={styles.btnsContainer}>
-                    <Link href="/">
+                    <Link href={Routes.MENU}>
                         <button type="button" className="textIconBtn">
-                            <span className="btnText">Add Item</span>
+                            <span className="btnText">ORDER NOW</span>
                             <span className="btnIcon">
                                 <CircleArrowRight />
                             </span>
                         </button>
                     </Link>
-                    <Link href="/">
+                    <Link href={Routes.ABOUT}>
                         <button type="button" className="regularBtn">
                             Learn more <CircleArrowRight className="icon" />
                         </button>

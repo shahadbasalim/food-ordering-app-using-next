@@ -1,9 +1,9 @@
 "use client";
+import styles from "./Header.module.css";
 import { Routes } from "@/core/constants/enums";
 import Link from "next/link";
 import { CircleX, Menu } from "lucide-react";
 import { useRef } from "react";
-import styles from "./header.module.css";
 import { usePathname } from "next/navigation";
 export default function Header() {
     const navRef = useRef<any>(null);

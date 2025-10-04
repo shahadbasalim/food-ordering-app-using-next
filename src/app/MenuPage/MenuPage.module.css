@@ -1,0 +1,10 @@
+.menuPage {
+    .content {
+        margin: 30px 0;
+        .title {
+            text-align: center;
+            color: var(--primary);
+            font-style: italic;
+        }
+    }
+}

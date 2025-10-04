@@ -57,6 +57,9 @@
         }
     }
 }
+.noProducts {
+    text-align: center;
+}
 /* animation */
 @keyframes rotate {
     0% {

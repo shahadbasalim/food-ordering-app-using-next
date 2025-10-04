@@ -10,9 +10,9 @@ export enum Languages {
 
 export enum Routes {
     ROOT = "/",
-    MENU = "/menu",
-    ABOUT = "/about",
-    CONTACT = "/contact",
+    MENU = "/MenuPage",
+    ABOUT = "/AboutPage",
+    CONTACT = "/ContactPage",
     AUTH = "/auth",
     CART = "/cart",
     PROFILE = "/profile",

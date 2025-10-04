@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
 import "../core/GlobalStyles/ButtonStyle.css";
-import Header from "@/core/components/Header";
+import Header from "@/core/components/Header/Header";
+import Footer from "@/core/components/Footer/Footer";
 
 const roboto = Roboto({
     subsets: ["latin"],
@@ -23,6 +24,7 @@ export default function RootLayout({
             <body className={roboto.className}>
                 <Header />
                 {children}
+                <Footer />
             </body>
         </html>
     );

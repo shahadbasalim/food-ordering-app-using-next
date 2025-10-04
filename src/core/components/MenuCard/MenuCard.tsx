@@ -1,15 +1,14 @@
-'use client';
 import styles from "./MenuCard.module.css";
 import Image from "next/image";
-import { formatCurrency } from "@/core/utils/formatters";
-import { BestSellersInterface } from "@/app/_components/BestSellers/interface/BestSellersInterface";
 import MenuCardDialog from "./components/MenuCardDialog/MenuCardDialog";
+import { formatCurrency } from "@/lib/utils";
+import { ProductWithRelations } from "./types/productType";
 
 interface MenuCardProps {
-    items: BestSellersInterface[];
+    items: ProductWithRelations[];
 }
-export default function MenuCard({items} : MenuCardProps) {
-    return (
+export default function MenuCard({ items }: MenuCardProps) {
+    return items.length > 0 ? (
         <ul className={styles.menuCardsList}>
             {items.map((item) => (
                 <li key={item.id}>
@@ -25,7 +24,7 @@ export default function MenuCard({items} : MenuCardProps) {
                     <div className={styles.titlePriceContainer}>
                         <h3 className={styles.title}>{item.name}</h3>
                         <strong className={styles.price}>
-                            {formatCurrency(item.bestPrice)}
+                            {formatCurrency(item.basePrice)}
                         </strong>
                     </div>
                     <p className={styles.description}>{item.description}</p>
@@ -35,5 +34,7 @@ export default function MenuCard({items} : MenuCardProps) {
                 </li>
             ))}
         </ul>
+    ) : (
+        <p className={styles.noProducts}>No products found!</p>
     );
 }

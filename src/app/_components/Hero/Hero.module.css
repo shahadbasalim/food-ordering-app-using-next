@@ -12,6 +12,7 @@
             display: flex;
             align-items: center;
             gap: 1rem;
+            margin-top: 1.5rem;
         }
     }
     .heroImg {
@@ -81,15 +82,20 @@
 @media (max-width: 768px) {
     .hero {
         flex-direction: column-reverse;
+        justify-content: start;
+        gap: 2.5rem;
         .heroContent {
             width: 100%;
             text-align: center;
+            .btnsContainer {
+                margin-top: 3rem;
+            }
         }
         .heroImg {
             width: 100%;
             .pizzaWrapper {
-                width: 30%;
-                height: 30%;
+                width: 50%;
+                height: 50%;
                 background-color: plum;
                 &::before {
                     display: none;

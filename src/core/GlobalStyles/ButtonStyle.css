@@ -29,7 +29,7 @@
 /* زر فيه نص مع ايقونه */
 .textIconBtn {
     position: relative;
-    width: 150px;
+    width: 160px;
     height: 40px;
     padding: 0.4rem 0;
     display: flex;
@@ -50,7 +50,7 @@
     }
     .btnIcon {
         position: absolute;
-        transform: translateX(109px);
+        transform: translateX(119px);
         height: 100%;
         width: 39px;
         background-color: var(--dark-primary);
@@ -79,6 +79,7 @@
     }
 }
 
+/* زر لون النص حقه برتقالي */
 .regularBtn {
     background: none;
     font-size: 14px;
