@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
-import "../core/GlobalStyles/ButtonStyle.css";
+import "../core/styles/ButtonStyle.css";
 import Header from "@/core/components/Header/Header";
 import Footer from "@/core/components/Footer/Footer";
+import ReduxProviders from "@/core/redux/providers/ReduxProviders";
 
 const roboto = Roboto({
     subsets: ["latin"],
@@ -22,9 +23,11 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body className={roboto.className}>
-                <Header />
-                {children}
-                <Footer />
+                <ReduxProviders>
+                    <Header />
+                    {children}
+                    <Footer />
+                </ReduxProviders>
             </body>
         </html>
     );

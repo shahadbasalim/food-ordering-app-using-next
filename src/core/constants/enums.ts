@@ -14,7 +14,7 @@ export enum Routes {
     ABOUT = "/AboutPage",
     CONTACT = "/ContactPage",
     AUTH = "/auth",
-    CART = "/cart",
+    CART = "/CartPage",
     PROFILE = "/profile",
     ADMIN = "/admin",
 }

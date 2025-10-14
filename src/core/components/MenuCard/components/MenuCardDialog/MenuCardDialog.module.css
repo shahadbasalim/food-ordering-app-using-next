@@ -70,3 +70,26 @@
         }
     }
 }
+.quantityContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    .icon {
+        border: 1px solid var(--gray);
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 20px;
+    }
+    .quantity {
+        span{
+            font-weight: bold;
+            color: var(--primary);
+        }
+    }
+}

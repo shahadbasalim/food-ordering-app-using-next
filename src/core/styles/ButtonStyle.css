@@ -22,7 +22,10 @@
     }
     &.active {
         border-color: var(--dark-primary);
-        outline: 1.5px solid blue;
+    }
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
     }
 }
 

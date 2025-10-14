@@ -1,0 +1,20 @@
+.cartPage {
+    .container {
+        margin: 30px 0;
+        min-height: 70vh;
+        .title {
+            text-align: center;
+            color: var(--primary);
+            font-style: italic;
+        }
+        .content {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 20px;
+            padding: 20px 40px;
+            
+
+        }
+    }
+}
